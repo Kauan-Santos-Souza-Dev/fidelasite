@@ -495,30 +495,6 @@ a { color: inherit; }
   .plan .includes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
 }
 
-/* ---------- Em breve ---------- */
-.soon {
-  display: grid;
-  gap: 1rem;
-  align-items: start;
-  padding-block: 1.75rem;
-  border-block: 2px solid var(--linha);
-}
-.soon h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); }
-.soon p { margin-bottom: 0; color: var(--carvao-suave); }
-.badge {
-  justify-self: start;
-  background: var(--musgo);
-  color: #fff;
-  font-weight: 700;
-  font-size: .9rem;
-  padding: .3rem .85rem;
-  border-radius: 999px;
-}
-@media (min-width: 760px) {
-  .soon { grid-template-columns: auto 1fr; gap: 1.75rem; }
-  .badge { margin-top: .35rem; }
-}
-
 /* ---------- FAQ ---------- */
 .faq { max-width: 52rem; margin-top: 1.5rem; border-bottom: 1px solid var(--linha); }
 .faq details { border-top: 1px solid var(--linha); }
