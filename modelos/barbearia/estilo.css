@@ -32,6 +32,8 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
+@media (min-width: 1500px) { html { font-size: 118.75%; } }
+
 body {
   margin: 0;
   padding-bottom: var(--faixa);
@@ -145,16 +147,16 @@ main:focus { outline: none; }
 
 .camera {
   --foto: url("img/topo-celular.webp");
-  position: absolute; top: -8.5vh; top: -8.5lvh; left: 50%;
-  width: max(141vw, 86.7vh); width: max(141vw, 86.7lvh);
-  aspect-ratio: 2 / 3;
-  margin-left: calc(max(141vw, 86.7vh) * -.575); margin-left: calc(max(141vw, 86.7lvh) * -.575);
+  --larg: max(141vw, 86.7vh);
+  position: absolute; left: 50%; top: calc(var(--larg) * -.1);
+  width: var(--larg); aspect-ratio: 2 / 3;
+  margin-left: calc(var(--larg) * -.575);
   transform-origin: 57.5% 40%;
 }
 .camera picture, .apagada, .luz { position: absolute; inset: 0; width: 100%; height: 100%; }
-.apagada { max-width: none; opacity: .15; }
+.apagada { max-width: none; opacity: .26; }
 .luz { background: var(--foto) center / 100% 100%; }
-.luz-1 { --mascara: radial-gradient(ellipse 27% 14% at 66% 19%, #000 25%, transparent); }
+.luz-1 { --mascara: radial-gradient(ellipse 36% 19% at 66% 20%, #000 25%, transparent); }
 .luz-2 { --mascara: radial-gradient(ellipse 34% 14% at 66% 31%, #000 25%, transparent); }
 .luz-3 { --mascara: radial-gradient(ellipse 62% 26% at 60% 44%, #000 25%, transparent); }
 .luz-1, .luz-2, .luz-3 { -webkit-mask-image: var(--mascara); mask-image: var(--mascara); }
@@ -162,9 +164,9 @@ main:focus { outline: none; }
 @media not all and (max-aspect-ratio: 1/1) {
   .camera {
     --foto: url("img/topo-computador.webp");
+    --larg: max(119vw, 179vh);
     top: 0; aspect-ratio: 1920 / 1276;
-    width: max(119vw, 179vh); width: max(119vw, 179lvh);
-    margin-left: calc(max(119vw, 179vh) * -.5); margin-left: calc(max(119vw, 179lvh) * -.5);
+    margin-left: calc(var(--larg) * -.5);
     transform-origin: 50% 0;
   }
   .luz-1 { --mascara: radial-gradient(ellipse 19% 46% at 51.5% 24%, #000 15%, transparent); }
@@ -173,7 +175,7 @@ main:focus { outline: none; }
 }
 
 /* escurece só a base, onde há texto */
-.sombra { position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(10 8 6 / .88) 55%, var(--fundo)); }
+.sombra { position: absolute; inset: 36% 0 0; background: linear-gradient(transparent, rgb(10 8 6 / .72) 45%, rgb(10 8 6 / .9) 80%, var(--fundo)); }
 
 .topo-texto {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
@@ -181,11 +183,11 @@ main:focus { outline: none; }
   padding: 6rem var(--margem) calc(var(--faixa) + 1.5rem);
 }
 h1 { font-size: clamp(2.75rem, min(15vw, 9svh), 4.25rem); max-width: 7em; line-height: .98; }
-.topo-texto p { max-width: 22rem; margin: 1rem 0 1.5rem; }
+.topo-texto p { max-width: 22rem; text-wrap: balance; margin: 1rem 0 1.5rem; }
 .topo-texto .botao { width: 100%; }
 .topo-convite {
   position: relative; padding: 0 var(--margem) calc(var(--faixa) + 3rem);
-  font: 400 clamp(2.25rem, 10vw, 5rem)/1 var(--titulo); text-transform: uppercase; text-wrap: balance;
+  font: 400 clamp(1.75rem, 9.2vw, 5rem)/1 var(--titulo); text-transform: uppercase; text-wrap: balance;
 }
 .topo .moldura { display: none; }
 
@@ -195,8 +197,19 @@ h1 { font-size: clamp(2.75rem, min(15vw, 9svh), 4.25rem); max-width: 7em; line-h
   .topo-texto .botao { width: auto; }
 }
 
+/* com a barra do navegador recolhida (lvh), a foto não muda de tamanho durante a rolagem */
+@supports (height: 1lvh) {
+  .camera { --larg: max(141vw, 86.7lvh); }
+  @media not all and (max-aspect-ratio: 1/1) { .camera { --larg: max(119vw, 179lvh); } }
+}
+
 /* sem cenas: tudo aceso e em sequência */
 html:not(.anima) .luz-4 { opacity: .55; }
+@media (max-height: 479px) {
+  html:not(.anima) .luz-4 { opacity: .2; }
+  html:not(.anima) .sombra { inset: 0; background: linear-gradient(90deg, rgb(10 8 6 / .85), transparent 75%); }
+  .topo-texto .botao { width: auto; }
+}
 
 .anima .topo { height: 270vh; height: 270lvh; }
 .anima .palco { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
@@ -256,7 +269,7 @@ html:not(.anima) .luz-4 { opacity: .55; }
 /* sombra no alto, para o título, e na base, para o texto */
 .servico::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(10 8 6 / .8), transparent 20% 40%, rgb(10 8 6 / .82) 62%, var(--fundo) 79%); }
 .servico-texto { position: relative; z-index: 2; width: 100%; padding: 0 var(--margem) 3rem; }
-.servico h3 { font-size: clamp(3.5rem, 17vw, 9.5rem); line-height: .95; }
+.servico h3 { font-size: clamp(3.5rem, min(17vw, 24svh), 9.5rem); line-height: .95; }
 .servico p { max-width: 24rem; margin-top: .75rem; }
 .servico .preco { font: 400 2.25rem/1 var(--titulo); color: var(--destaque); margin-top: 1rem; }
 .servicos-botao { position: relative; z-index: 3; margin: 2rem var(--margem); }
