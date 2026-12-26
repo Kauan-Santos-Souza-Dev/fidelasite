@@ -13,9 +13,10 @@
   var phone = String(cfg.whatsapp || "").replace(/\D/g, "");
   if (phone) {
     var waUrl = "https://wa.me/" + phone;
-    if (cfg.whatsappMessage) { waUrl += "?text=" + encodeURIComponent(cfg.whatsappMessage); }
     $all("[data-wa]").forEach(function (a) {
-      a.href = waUrl;
+      // data-wa-msg troca a mensagem padrão só naquele link
+      var msg = a.getAttribute("data-wa-msg") || cfg.whatsappMessage;
+      a.href = msg ? waUrl + "?text=" + encodeURIComponent(msg) : waUrl;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
     });
