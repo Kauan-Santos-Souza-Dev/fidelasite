@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  MODELO BARBEARIA: CANDEEIRO
+  Para adaptar a um cliente:
+  1. Textos e preços: neste arquivo. Cada seção começa com um comentário em maiúsculas.
+  2. Cores e fontes: variáveis no início do estilo.css.
+  3. Fotos: pasta img (atualize o creditos.md).
+  4. WhatsApp: o número vem do config.js da raiz e a mensagem do atributo data-mensagem do <body>.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Candeeiro | Modelo de site para barbearia, por Fidela Web</title>
+  <meta name="description" content="Modelo de site para barbearia criado pela Fidela Web: serviços, preços, galeria, horário e agendamento pelo WhatsApp.">
+  <meta name="theme-color" content="#0a0806">
+  <link rel="icon" type="image/svg+xml" href="img/icone.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Fidela Web">
+  <meta property="og:title" content="Candeeiro | Modelo de site para barbearia">
+  <meta property="og:description" content="Entre. A luz está acesa. Veja como pode ficar o site da sua barbearia.">
+  <!-- Ao trocar o domínio do site, atualize os endereços abaixo -->
+  <meta property="og:url" content="https://fidelasite.fidelaweb.workers.dev/modelos/barbearia/">
+  <meta property="og:image" content="https://fidelasite.fidelaweb.workers.dev/modelos/barbearia/img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Barbearia Candeeiro com as luminárias acesas sobre as cadeiras">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Liga as cenas só quando há espaço e a pessoa não pediu menos movimento -->
+  <script>
+    (function (c) {
+      c.add("js");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(min-height: 480px)").matches) { c.add("anima"); }
+    })(document.documentElement.classList);
+  </script>
+  <link rel="preload" as="font" type="font/woff2" href="fontes/limelight.woff2" crossorigin>
+  <link rel="preload" as="image" href="img/topo-celular.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/topo-computador.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body data-mensagem="Olá! Gostei do modelo Barbearia e quero um site assim para o meu negócio.">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="cabeca" data-cabeca>
+    <a class="marca" href="#topo">Candeeiro</a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#casa">A casa</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#precos">Preços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#onde">Onde fica</a></li>
+      </ul>
+      <a class="botao" href="../../index.html#contato" data-zap>Agendar horário</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- TOPO: as luminárias acendem conforme a rolagem -->
+    <section class="topo" id="topo" data-cena>
+      <div class="palco">
+        <div class="camera">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="img/topo-celular.webp" width="1200" height="1800">
+            <img class="apagada" src="img/topo-computador.webp" width="1920" height="1276" alt="Interior da barbearia: cadeiras de couro preto enfileiradas sob luminárias de metal" fetchpriority="high">
+          </picture>
+          <div class="luz luz-1" aria-hidden="true"></div>
+          <div class="luz luz-2" aria-hidden="true"></div>
+          <div class="luz luz-3" aria-hidden="true"></div>
+          <div class="luz luz-4" aria-hidden="true"></div>
+        </div>
+        <div class="sombra" aria-hidden="true"></div>
+        <div class="moldura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="topo-texto">
+          <h1>Entre. A luz está acesa</h1>
+          <p>Corte, barba e navalha em Brasília, com hora marcada.</p>
+          <a class="botao" href="../../index.html#contato" data-zap>Agendar horário</a>
+        </div>
+        <p class="topo-convite">Pode sentar. A&nbsp;cadeira é sua</p>
+      </div>
+    </section>
+
+    <!-- A CASA (sobre a barbearia) -->
+    <section class="casa claro" id="casa">
+      <div class="casa-grade">
+        <h2 class="acende" data-palavras>Candeeiro é a luz que fica acesa até o último cliente</h2>
+        <figure class="casa-foto" data-fundo>
+          <img src="img/ferramentas-720.webp" srcset="img/ferramentas-720.webp 720w, img/ferramentas-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 88vw" width="1200" height="1066" loading="lazy" alt="Navalha aberta, pincel de barba e caneca de espuma sobre a bancada">
+        </figure>
+        <div class="casa-texto">
+          <p>Servidor, estudante, motorista de aplicativo. Em Brasília, todo mundo tem hora para tudo. Aqui a sua hora é respeitada.</p>
+          <p>Você marca, chega e senta. Conversa, se quiser. Silêncio, se preferir. O café sai do mesmo jeito.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS: três serviços se revezam em tela cheia -->
+    <section class="servicos" id="servicos" data-cena="servicos">
+      <div class="palco">
+        <h2>Serviços</h2>
+        <div class="lampadas" aria-hidden="true">
+          <svg viewBox="0 0 40 120"><use href="#lampada"/></svg>
+          <svg viewBox="0 0 40 120"><use href="#lampada"/></svg>
+          <svg viewBox="0 0 40 120"><use href="#lampada"/></svg>
+        </div>
+
+        <article class="servico" data-servico>
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="img/corte-celular.webp">
+            <img src="img/corte-computador.webp" width="1200" height="1200" loading="lazy" alt="Barbeiro corta o cabelo com tesoura e pente">
+          </picture>
+          <div class="servico-texto">
+            <h3>Corte</h3>
+            <p>Tesoura, máquina ou os dois. Lavagem e finalização entram na conta.</p>
+            <p class="preco">R$&nbsp;55</p>
+          </div>
+        </article>
+
+        <article class="servico" data-servico>
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="img/barba-celular.webp">
+            <img src="img/barba-computador.webp" width="1200" height="1200" loading="lazy" alt="Cliente deitado na cadeira enquanto o barbeiro apara a barba com tesoura">
+          </picture>
+          <div class="servico-texto">
+            <h3>Barba</h3>
+            <p>Desenho no formato do rosto e óleo para aguentar a seca de agosto.</p>
+            <p class="preco">R$&nbsp;45</p>
+          </div>
+        </article>
+
+        <article class="servico" data-servico>
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="img/navalha-celular.webp">
+            <img src="img/navalha-computador.webp" width="1200" height="1200" loading="lazy" alt="Barbeiro passa a navalha no pescoço do cliente, em meio ao vapor">
+          </picture>
+          <div class="servico-texto">
+            <h3>Navalha</h3>
+            <p>Toalha quente, espuma no pincel e lâmina nova. Sem pressa nenhuma.</p>
+            <p class="preco">R$&nbsp;60</p>
+          </div>
+        </article>
+
+        <a class="botao servicos-botao" href="../../index.html#contato" data-zap>Agendar horário</a>
+      </div>
+    </section>
+
+    <!-- PREÇOS -->
+    <section class="precos" id="precos">
+      <div class="tabela" data-ver>
+        <div class="moldura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h2>Também na cadeira</h2>
+        <dl>
+          <div><dt>Corte e barba</dt><dd>R$&nbsp;90</dd></div>
+          <div><dt>Corte infantil</dt><dd>R$&nbsp;45</dd></div>
+          <div><dt>Hidratação da barba</dt><dd>R$&nbsp;35</dd></div>
+          <div><dt>Pezinho</dt><dd>R$&nbsp;25</dd></div>
+          <div><dt>Sobrancelha</dt><dd>R$&nbsp;20</dd></div>
+        </dl>
+        <p class="aviso">Preços de exemplo.</p>
+      </div>
+    </section>
+
+    <!-- GALERIA: quadros pendurados na parede -->
+    <section class="galeria claro" id="galeria">
+      <h2>Na parede da casa</h2>
+      <div class="parede">
+        <figure class="quadro q1" data-ver><img src="img/couro-720.webp" srcset="img/couro-720.webp 720w, img/couro-1300.webp 1300w" sizes="(min-width: 900px) 52vw, 86vw" width="1300" height="866" loading="lazy" alt="Cadeira de couro acolchoado diante da estante com frascos"></figure>
+        <figure class="quadro q2" data-ver data-fundo><img src="img/topete-560.webp" srcset="img/topete-560.webp 560w, img/topete-960.webp 960w" sizes="(min-width: 900px) 26vw, 42vw" width="960" height="1440" loading="lazy" alt="Cliente de topete penteado recebe talco na nuca"></figure>
+        <figure class="quadro q3" data-ver><img src="img/toalha-560.webp" srcset="img/toalha-560.webp 560w, img/toalha-960.webp 960w" sizes="(min-width: 900px) 24vw, 42vw" width="960" height="1440" loading="lazy" alt="Rosto do cliente coberto pela toalha quente"></figure>
+        <figure class="quadro q4" data-ver><img src="img/pente-720.webp" srcset="img/pente-720.webp 720w, img/pente-1300.webp 1300w" sizes="(min-width: 900px) 48vw, 86vw" width="1300" height="866" loading="lazy" alt="Tesoura e pente acertam a parte de trás do cabelo"></figure>
+        <figure class="quadro q5" data-ver data-fundo><img src="img/espuma-560.webp" srcset="img/espuma-560.webp 560w, img/espuma-960.webp 960w" sizes="(min-width: 900px) 30vw, 42vw" width="960" height="1440" loading="lazy" alt="Cliente de bigode com espuma de barbear no rosto"></figure>
+        <figure class="quadro q6" data-ver><img src="img/tesoura-560.webp" srcset="img/tesoura-560.webp 560w, img/tesoura-960.webp 960w" sizes="(min-width: 900px) 26vw, 42vw" width="960" height="1446" loading="lazy" alt="Barba aparada com tesoura, cliente com capa listrada"></figure>
+      </div>
+    </section>
+
+    <!-- ONDE FICA E HORÁRIO -->
+    <section class="onde" id="onde">
+      <div class="onde-foto" data-luz>
+        <img src="img/cadeira-800.webp" srcset="img/cadeira-800.webp 800w, img/cadeira-1400.webp 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1400" height="1750" loading="lazy" alt="Cadeira de barbeiro antiga, de metal cromado, no salão escuro">
+        <div class="onde-escuro" aria-hidden="true"></div>
+      </div>
+      <div class="onde-texto">
+        <h2>A porta fica aberta</h2>
+        <address>Quadra Exemplo, Bloco&nbsp;X, Loja&nbsp;00<br>Brasília-DF</address>
+        <!-- data-dias: 0 é domingo, 6 é sábado -->
+        <dl class="horario">
+          <div data-dias="2,3,4,5"><dt>Terça a sexta</dt><dd>9h às 20h</dd></div>
+          <div data-dias="6"><dt>Sábado</dt><dd>8h às 18h</dd></div>
+          <div data-dias="0,1"><dt>Domingo e segunda</dt><dd>Fechado</dd></div>
+        </dl>
+        <p class="aviso">Endereço e horários de exemplo.</p>
+        <a class="botao botao-linha" href="../../index.html#contato" data-zap>Perguntar como chegar</a>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato" data-luz>
+      <div class="pendente" aria-hidden="true">
+        <svg viewBox="0 0 40 120"><use href="#lampada"/></svg>
+        <span class="facho"></span>
+      </div>
+      <h2>Sua hora,<br>sua cadeira</h2>
+      <p>Diga o dia e o serviço. A gente confirma pelo WhatsApp.</p>
+      <a class="botao" href="../../index.html#contato" data-zap>Agendar pelo WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="marca">Candeeiro</p>
+    <p>Barbearia fictícia, criada como modelo. <a href="../../index.html">Conheça a Fidela Web</a></p>
+  </footer>
+
+  <aside class="faixa" aria-label="Sobre este modelo">
+    <span>Modelo criado pela Fidela&nbsp;Web</span>
+    <a href="../../index.html#contato" data-zap>Quero um site assim</a>
+  </aside>
+
+  <svg width="0" height="0" class="moldes" aria-hidden="true">
+    <symbol id="lampada" viewBox="0 0 40 120">
+      <path class="fio" d="M20 0V84"/>
+      <path class="cupula" d="M16.5 84h7v5c7.500 1.500 12.500 7 13.500 14.500H3C4 96 9 90.500 16.500 89z"/>
+      <path class="bulbo" d="M11 105.500h18a9 6.500 0 0 1-18 0z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../config.js"></script>
+  <script src="roteiro.js" onerror="document.documentElement.classList.remove('anima','js')"></script>
+</body>
+</html>

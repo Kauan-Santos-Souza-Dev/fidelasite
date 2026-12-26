@@ -366,6 +366,33 @@ a { color: inherit; }
 }
 .ticks strong { display: block; }
 
+/* ---------- Modelos ---------- */
+.section-models { background: var(--areia); }
+.models-head { margin-bottom: 2rem; }
+.models-head p { margin: 0; }
+.models { display: grid; gap: 3.5rem 2.5rem; }
+.model { display: grid; gap: 1.75rem; align-content: start; }
+.model-visual { position: relative; padding: 0 12px 2.5rem 0; }
+.model-visual .mock { max-width: none; }
+.model-visual .mock img { width: 100%; height: auto; }
+.model-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  height: auto;
+  border: 3px solid var(--carvao);
+  border-radius: clamp(12px, 2vw, 22px);
+}
+.model-info h3 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.2rem); margin-bottom: .15rem; }
+.model-type { font-weight: 700; color: var(--terra-escura); margin-bottom: .75rem; }
+.model-info p:not(.model-type) { max-width: 34rem; margin-bottom: 0; }
+@media (min-width: 860px) {
+  /* um modelo só: cartão largo. Dois ou mais: lado a lado */
+  .models { grid-template-columns: 1fr 1fr; }
+  .model:only-child { grid-column: 1 / -1; grid-template-columns: 1.65fr 1fr; gap: 3.5rem; align-items: center; }
+}
+
 /* ---------- Passos ---------- */
 .steps {
   --fill: 1;
