@@ -3,7 +3,7 @@ window.FIDELA_CONFIG = {
   // WhatsApp: código do país + DDD + número, só dígitos
   whatsapp: "5561981714067",
   whatsappLabel: "(61) 98171-4067",
-  whatsappMessage: "Olá! Vim pelo site da Fidela Web e quero saber mais sobre o plano.",
+  whatsappMessage: "Olá! Vim pelo site da Fidela Web e quero saber mais sobre os planos.",
 
   // Instagram da empresa, sem o @
   instagram: "fidelaweb",
