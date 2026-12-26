@@ -444,7 +444,10 @@ a { color: inherit; }
   background: var(--carvao);
   color: var(--creme);
 }
-.plan h2 { margin-bottom: 1.5rem; }
+.plan h2 { margin: 0; }
+.plan :focus-visible { outline-color: var(--creme); }
+.plan .plan-price :focus-visible { outline-color: var(--carvao); }
+.plans { display: grid; gap: 1.25rem; }
 .includes li {
   position: relative;
   padding: .9rem 0 .9rem 2.1rem;
@@ -465,7 +468,8 @@ a { color: inherit; }
 .includes span { display: block; color: rgba(250, 243, 230, .82); }
 
 .plan-price {
-  align-self: center;
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem;
   border-radius: 18px;
   background: var(--creme);
@@ -480,11 +484,15 @@ a { color: inherit; }
   line-height: 1;
 }
 .price-cur { font-size: .45em; margin-right: .1em; vertical-align: .55em; }
-.price-per { margin: .25rem 0 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--linha); font-weight: 600; }
-.price-note { margin: 1rem 0 0; font-size: .9rem; color: var(--carvao-suave); }
+.price-per { margin: .25rem 0 1.25rem; font-weight: 600; }
+.plan-price h3 { font-size: 1.6rem; }
+.plan-price .ticks { margin-bottom: 1.5rem; }
+.plan-price .ticks li:last-child { border-bottom: 1px solid var(--linha); }
+.plan-price .btn { margin-top: auto; }
 
-@media (min-width: 860px) {
-  .plan { grid-template-columns: 1.25fr .75fr; gap: 3rem; }
+@media (min-width: 760px) {
+  .plans { grid-template-columns: 1fr 1fr; }
+  .plan .includes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
 }
 
 /* ---------- Em breve ---------- */
